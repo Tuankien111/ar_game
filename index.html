@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Đấu trường AR</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <video muted playsinline></video><canvas id="zones"></canvas
+    ><canvas id="gloves"></canvas>
+    <main aria-label="Võ đài"></main>
+    <header hidden>
+      <div>
+        <label>Đối thủ <b id="hp"></b></label
+        ><meter id="health" max="100"></meter>
+        <label>Thể lực <b id="sp"></b></label
+        ><meter id="energy" max="100"></meter>
+      </div>
+      <button id="mute">Tắt âm</button>
+      <aside><output></output><i></i></aside>
+      <code></code>
+    </header>
+    <section>
+      <article>
+        <small>✦ &nbsp; QUYỀN ANH AR &nbsp; ✦</small>
+        <h1>VÀO<br />VÕ ĐÀI</h1>
+        <p>
+          Hãy xin phép người được quay. Hình ảnh chỉ ở trên điện thoại. Đứng
+          cách khoảng 1,5 m, chú ý xung quanh và không vung điện thoại.
+        </p>
+        <footer>
+          Chạm để đấm thẳng · Vuốt ngang để đấm móc · Vuốt lên để móc lên
+        </footer>
+        <button id="start">Bắt đầu</button>
+      </article>
+    </section>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
