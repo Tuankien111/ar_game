@@ -1,9 +1,9 @@
 import { model } from "./model";
 let pose: Awaited<ReturnType<typeof model>>;
-self.onmessage = async ({ data: { base, delegate, frame, time } }) => {
+self.onmessage = async ({ data: { base, delegate, urls, frame, time } }) => {
   try {
     if (base) {
-      pose = await model(base, delegate);
+      pose = await model(base, delegate, urls);
       self.postMessage({ ready: true });
     } else
       self.postMessage({

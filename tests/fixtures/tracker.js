@@ -1,3 +1,4 @@
+export const loading = "";
 export function track(video, receive) {
   const timer = setInterval(() => {
     const marks = Array.from({ length: 33 }, () => ({

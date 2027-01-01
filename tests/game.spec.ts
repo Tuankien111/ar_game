@@ -86,3 +86,58 @@ for (const viewport of [
     expect(errors).toEqual([]);
   });
 }
+
+test("keeps first GPU attempt while assets are delayed", async ({ page }) => {
+  const attempts: string[] = [];
+  page.on("console", (m) => {
+    if (m.text().startsWith("Pose")) attempts.push(m.text());
+  });
+  await page.addInitScript(() => {
+    const schedule = window.setTimeout.bind(window);
+    const timers: Window = window;
+    timers.setTimeout = (fn, delay, ...args) =>
+      schedule(fn, delay === 25000 ? 300 : delay, ...args);
+  });
+  let finish!: () => void;
+  const gate = new Promise<void>((r) => (finish = r));
+  await page.route("**/lite.task", async (route) => {
+    await gate;
+    await route.fulfill({ body: "model" });
+  });
+  await page.route("**/*.wasm", (route) => route.fulfill({ body: "wasm" }));
+  await page.route("**/tracking/worker.ts*", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: "self.onmessage=({data})=>{if(data.delegate)postMessage({ready:true});else{data.frame.close();postMessage({points:[]})}}",
+    }),
+  );
+  await page.goto("/?debug=1");
+  await expect(page.locator("#progress")).toContainText("MB");
+  await page.click("#start");
+  await expect(page.locator("output")).toContainText("MB");
+  await page.waitForTimeout(550);
+  finish();
+  await expect(page.locator("code")).toContainText("GPU · Worker");
+  expect(attempts).toEqual([]);
+});
+
+test("retries a failed preload without downloading the completed file again", async ({
+  page,
+}) => {
+  let models = 0,
+    wasm = 0;
+  await page.route("**/lite.task", (r) =>
+    r.fulfill({ status: ++models === 1 ? 503 : 200, body: "model" }),
+  );
+  await page.route("**/*.wasm", (r) => {
+    wasm++;
+    return r.fulfill({ body: "wasm" });
+  });
+  await page.goto("/");
+  await expect(page.locator("#progress")).toContainText("kết nối mạng");
+  await expect(page.locator("#start")).toBeEnabled();
+  await page.click("#retry");
+  await expect(page.locator("#progress")).toBeEmpty();
+  expect(models).toBe(2);
+  expect(wasm).toBe(1);
+});
