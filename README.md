@@ -1,6 +1,6 @@
 # Quyền Anh AR
 
-Dùng camera sau để nhắm vào một người đã đồng ý tham gia. Giữ máy chắc, đứng cách khoảng 1,5 m và chỉ đánh bằng cách chạm màn hình. Không ghi hình hay gửi khung hình lên mạng.
+Dùng camera sau để nhắm vào một người đã đồng ý tham gia. Giữ máy chắc, đứng cách khoảng 1,5 m và chỉ đánh bằng cách chạm màn hình. Trò chơi chặn yêu cầu gửi thống kê sử dụng của MediaPipe. Không ghi hình hay gửi khung hình lên mạng.
 
 ## Cài đặt và chạy
 
@@ -13,7 +13,7 @@ Dùng Node.js 22.16 trở lên thuộc nhánh 22 hoặc Node 24, npm và trình 
 
 ## Chơi và kiểm tra
 
-Chạm trái hoặc phải để đấm thẳng bằng tay tương ứng. Vuốt ngang để đấm móc, vuốt lên để móc lên. Đòn nhắm vào vị trí đạt ngưỡng vuốt 32 điểm ảnh CSS. Hồi chiêu riêng cho từng loại đòn. Mỗi nhóm ba đòn liên tiếp cách nhau dưới một giây được thưởng ở đòn thứ ba. Mất dấu từ 300 ms thì ngừng tính đòn và hoàn thể lực cho đòn đang bay. Tùy chọn giảm chuyển động của hệ điều hành giảm hiệu ứng.
+Chạm trái hoặc phải để đấm thẳng bằng tay tương ứng. Vuốt ngang để đấm móc, vuốt lên để móc lên. Khi nhấc ngón tay, đòn nhắm vào điểm thả. Tay đấm phụ thuộc vào phía bắt đầu. Ngưỡng vuốt là 32 điểm ảnh CSS. Vuốt xuống không ra đòn. Hồi chiêu riêng cho từng loại đòn. Mỗi nhóm ba đòn liên tiếp cách nhau dưới một giây được thưởng ở đòn thứ ba. Mất dấu từ 300 ms thì ngừng tính đòn và hoàn thể lực cho đòn đang bay. Tùy chọn giảm chuyển động của hệ điều hành giảm hiệu ứng.
 
 Thêm `?debug=1` vào địa chỉ để xem xương, vùng đầu và thân, FPS, số lần nhận dạng mỗi giây, độ trễ trung bình từ khung hình tới kết quả (dùng thời điểm trình chiếu hoặc gọi lại nếu thiếu thời điểm thu hình), GPU/CPU và luồng xử lý. Ưu tiên Worker, thử GPU rồi CPU, sau đó thử lại trên luồng chính.
 

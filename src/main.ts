@@ -105,9 +105,11 @@ function impact(p: Strike, z: Zone, damage: number) {
   effect(p, z, damage, quiet.matches);
   if (!muted) sound(!!damage);
 }
+let rematchTimer = 0;
 function draw() {
   const now = clock(),
     ok = locked();
+  if (!ok) view!.clear();
   game.update(ok ? target!.test : null, impact);
   const s = game.state;
   const h = Math.ceil(s.health),
@@ -147,12 +149,19 @@ function draw() {
     frames = results = total = 0;
   }
   if (!s.health) {
-    message("Hạ đo ván!", "Bạn đã thắng.", "Đấu lại");
+    input.clear();
+    view!.clear();
+    showPanel("Hạ đo ván!", "Bạn đã thắng.", "Đấu lại");
+    start.disabled = true;
+    rematchTimer = window.setTimeout(() => {
+      start.disabled = false;
+    }, 600);
     return;
   }
   raf = requestAnimationFrame(draw);
 }
 function stop() {
+  clearTimeout(rematchTimer);
   active = false;
   cancelAnimationFrame(raf);
   stopTracking();
@@ -169,8 +178,7 @@ function stop() {
   marks = [];
   points = [];
 }
-function message(title: string, note: string, button: string) {
-  stop();
+function showPanel(title: string, note: string, button: string) {
   get("h1").textContent = title;
   get("p").textContent = note;
   get("footer").hidden = true;
@@ -180,16 +188,29 @@ function message(title: string, note: string, button: string) {
   start.textContent = button;
 }
 function fail(note: string) {
-  message("Tạm dừng", note, "Thử lại");
+  stop();
+  showPanel("Tạm dừng", note, "Thử lại");
 }
 start.onclick = async () => {
-  if (!game.state.health) game.reset();
+  if (start.disabled) return;
+  if (!game.state.health) {
+    game.reset();
+    if (active) {
+      panel.hidden = true;
+      hud.hidden = false;
+      since = clock();
+      frames = results = total = 0;
+      draw();
+      return;
+    }
+  }
   start.disabled = true;
   start.textContent = "Đang mở…";
   active = true;
   try {
     unlock();
     if (!(await cam.start())) return;
+    game.resume();
     view = gloves(get("#gloves"));
     resize();
     panel.hidden = true;
@@ -205,7 +226,10 @@ start.onclick = async () => {
   }
 };
 function pause() {
-  if (active) message("Tạm dừng", "Camera đã tắt.", "Tiếp tục");
+  if (active) {
+    stop();
+    showPanel("Tạm dừng", "Camera đã tắt.", "Tiếp tục");
+  }
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pause();
@@ -223,9 +247,7 @@ area.onpointerdown = (e) => {
   area.setPointerCapture(e.pointerId);
   input.down(e.pointerId, e.clientX, e.clientY);
 };
-area.onpointermove = (e) =>
-  input.move(e.pointerId, e.clientX, e.clientY, innerWidth);
 area.onpointerup = (e) =>
-  input.move(e.pointerId, e.clientX, e.clientY, innerWidth, true);
+  input.release(e.pointerId, e.clientX, e.clientY, innerWidth);
 area.onpointercancel = (e) => input.cancel(e.pointerId);
 area.oncontextmenu = (e) => e.preventDefault();

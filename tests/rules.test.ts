@@ -1,3 +1,4 @@
+import { localFetch } from "../src/tracking/privacy";
 import { it, expect, vi } from "vitest";
 import { cover, Hint, zones } from "../src/tracking/zones";
 import { Euro } from "../src/tracking/filter";
@@ -58,24 +59,26 @@ it("smooths jitter, follows large movements and resets", () => {
   f.reset();
   expect(f.sample(0.2, 90)).toBe(0.2);
 });
-it("tracks thumbs independently and fires once before release", () => {
+it("tracks thumbs independently and uses release coordinates", () => {
   const send = vi.fn(),
     g = gestures(send);
   g.down(1, 20, 90);
   g.down(2, 270, 90);
-  g.move(2, 220, 90, 300);
-  g.move(2, 200, 90, 300, true);
-  g.move(1, 20, 50, 300);
+  expect(send).not.toHaveBeenCalled();
+  g.down(4, 10, 10);
+  g.release(4, 10, 100, 300);
+  g.release(2, 200, 90, 300);
+  g.release(1, 20, 50, 300);
   expect(send.mock.calls.map((c) => c[0])).toEqual([
-    { hand: "right", move: "hook", x: 220, y: 90 },
+    { hand: "right", move: "hook", x: 200, y: 90 },
     { hand: "left", move: "upper", x: 20, y: 50 },
   ]);
   g.down(3, 50, 90);
   g.cancel(3);
-  g.move(3, 50, 90, 300, true);
+  g.release(3, 50, 90, 300);
   for (const x of [20, 250]) {
     g.down(1, x, 0);
-    g.move(1, x, 0, 300, true);
+    g.release(1, x, 0, 300);
   }
   expect(send.mock.calls.map((c) => c[0].move)).toEqual([
     "hook",
@@ -169,4 +172,31 @@ it("stops at knockout and resets for rematch", () => {
   m.reset();
   expect(m.state).toEqual({ health: 100, stamina: 100, combo: 0 });
   expect(launch("upper")).toBeDefined();
+});
+
+it("excludes paused time from recovery", () => {
+  const { at, m, launch, impact } = setup();
+  launch("upper");
+  at(200);
+  m.update(() => "body", impact);
+  at(10200);
+  m.resume();
+  at(10400);
+  m.update(null, impact);
+  expect(m.state.stamina).toBe(86);
+});
+it("acknowledges metrics locally and only fetches same-origin assets", async () => {
+  const send = vi.fn(async () => new Response("asset"));
+  const safe = localFetch("https://game.test/path/", send);
+  expect(await (await safe("model.task")).text()).toBe("asset");
+  for (const input of [
+    "//other.test",
+    new URL("https://other.test"),
+    new Request("https://other.test/log", { method: "POST" }),
+  ]) {
+    expect((await safe(input)).status).toBe(204);
+  }
+  expect(send).toHaveBeenCalledExactlyOnceWith("model.task", {
+    mode: "same-origin",
+  });
 });

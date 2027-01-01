@@ -144,7 +144,7 @@ sy = y * videoCao  * scale - (videoCao  * scale - manCao)  / 2
 ## 6. Riêng tư và an toàn
 
 - Mọi khung hình được xử lý trên điện thoại. Không tải ảnh hay video lên máy chủ, không ghi hình.
-- Model và WASM nằm cùng trang web, không tải từ bên thứ ba khi chơi.
+- Trò chơi chặn yêu cầu gửi thống kê sử dụng của MediaPipe. Model và WASM nằm cùng trang web, không tải từ bên thứ ba khi chơi.
 - Trước trận đầu tiên, nhắc người chơi hỏi ý người được quay.
 - Nhắc đứng cách đối thủ khoảng 1,5 m, không vung điện thoại và nhìn quanh trước khi di chuyển.
 - Tắt camera khi rời trận hoặc chuyển sang ứng dụng khác.
@@ -226,7 +226,7 @@ Tài khoản, bảng xếp hạng trực tuyến, chơi qua mạng, quay và chi
 ## 10. Quyết định và việc còn mở
 
 1. **Đối thủ trong MVP là người hay đồ vật?** Đã chọn người.
-2. **Điều khiển bằng chạm và vuốt có đúng ý không?** Đã chọn chạm và vuốt. Khi đó Phase 1 phải thiết kế lại.
+2. **Điều khiển bằng chạm và vuốt có đúng ý không?** Đã chọn chạm và vuốt.
 3. **Dùng máy nào để thử?** Cần ít nhất một Android tầm trung và một iPhone.
 4. **Repo để công khai hay riêng tư?** GitHub Pages với gói miễn phí yêu cầu repo công khai.
 

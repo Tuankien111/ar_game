@@ -26,6 +26,9 @@ export function match(clock: () => number) {
   return {
     state,
     cancel,
+    resume() {
+      last = clock();
+    },
     reset() {
       cancel();
       ready.clear();

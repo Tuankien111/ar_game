@@ -10,7 +10,7 @@ for (const viewport of [
       if (m.type() === "error") errors.push(m.text());
     });
     page.on("pageerror", (e) => errors.push(e.message));
-    page.on("request", (r) => {
+    page.context().on("request", (r) => {
       if (new URL(r.url()).origin !== baseURL) errors.push(r.url());
     });
     await page.route("**/src/tracking/run.ts*", (r) =>
@@ -23,7 +23,11 @@ for (const viewport of [
       const media = navigator.mediaDevices,
         open = media.getUserMedia.bind(media);
       media.getUserMedia = async (options) => {
-        media.getUserMedia = open;
+        let calls = 0;
+        media.getUserMedia = (options) => {
+          Reflect.set(window, "opens", ++calls);
+          return open(options);
+        };
         throw new DOMException("denied", "NotAllowedError");
       };
     });
@@ -56,9 +60,29 @@ for (const viewport of [
       await page.waitForTimeout(300);
     }
     await expect(page.locator("#start")).toHaveText("Đấu lại");
-    await page.click("#start");
+    const button = page.locator("#start");
+    await expect(button).toBeDisabled();
+    const box = (await button.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(button).toBeVisible();
+    await button.click();
     await expect(status).toContainText("Đã khóa");
     await expect(hp).toHaveText("100");
+    expect(await page.evaluate(() => Reflect.get(window, "opens"))).toBe(1);
+    const swipe = async (x: number, y: number, a: number, b: number) => {
+      await page.mouse.move(x * viewport.width, y * viewport.height);
+      await page.mouse.down();
+      await page.mouse.move(a * viewport.width, b * viewport.height, {
+        steps: 8,
+      });
+      await page.mouse.up();
+    };
+    await swipe(0.45, 0.85, 0.45, 0.34);
+    await expect(page.getByText("Đầu −18")).toBeVisible();
+    await expect(hp).toHaveText("82");
+    await swipe(0.03, 0.56, 0.55, 0.56);
+    await expect(page.getByText("Thân −9")).toBeVisible();
+    await expect(hp).toHaveText("73");
     expect(errors).toEqual([]);
   });
 }

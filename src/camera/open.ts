@@ -17,7 +17,11 @@ export function camera(video: HTMLVideoElement, error: (s: string) => void) {
     try {
       const source = await navigator.mediaDevices.getUserMedia({
         audio: false,
-        video: { facingMode: { ideal: "environment" } },
+        video: {
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          facingMode: { ideal: "environment" },
+        },
       });
       if (id !== generation || document.hidden) {
         source.getTracks().forEach((t) => t.stop());
