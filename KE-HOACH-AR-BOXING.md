@@ -156,7 +156,7 @@ Mỗi phase có một bản chạy được trên điện thoại. Chỉ sang ph
 
 ### Phase 0 • Chứng minh nhận dạng đủ nhanh
 
-- [ ] Khởi tạo dự án, kiểm tra tự động và triển khai GitHub Pages.
+- [x] Khởi tạo dự án, kiểm tra tự động và triển khai [GitHub Pages](https://tuankien111.github.io/ar_game/).
 - [ ] Mở camera sau và xử lý khi người dùng từ chối quyền.
 - [x] Vẽ khung xương lên người, hiện tốc độ vẽ, tốc độ nhận dạng và độ trễ.
 - [ ] So sánh model `lite` và `full`, chạy trên luồng chính và trong Worker.
@@ -228,7 +228,7 @@ Tài khoản, bảng xếp hạng trực tuyến, chơi qua mạng, quay và chi
 1. **Đối thủ trong MVP là người hay đồ vật?** Đã chọn người.
 2. **Điều khiển bằng chạm và vuốt có đúng ý không?** Đã chọn chạm và vuốt.
 3. **Dùng máy nào để thử?** Cần ít nhất một Android tầm trung và một iPhone.
-4. **Repo để công khai hay riêng tư?** GitHub Pages với gói miễn phí yêu cầu repo công khai.
+4. **Repo để công khai hay riêng tư?** Đã chọn công khai để dùng GitHub Pages.
 
 ## 11. Nguồn tham khảo
 

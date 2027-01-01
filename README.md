@@ -1,5 +1,7 @@
 # Quyền Anh AR
 
+**Chơi ngay:** https://tuankien111.github.io/ar_game/ (mở bằng Chrome trên Android hoặc Safari trên iPhone)
+
 Dùng camera sau để nhắm vào một người đã đồng ý tham gia. Giữ máy chắc, đứng cách khoảng 1,5 m và chỉ đánh bằng cách chạm màn hình. Trò chơi chặn yêu cầu gửi thống kê sử dụng của MediaPipe. Không ghi hình hay gửi khung hình lên mạng.
 
 ## Cài đặt và chạy
@@ -28,4 +30,4 @@ Trên Windows dùng Edge đã cài. Trên Linux hoặc macOS chạy `npx playwri
 
 ## Giới hạn
 
-Chỉ nhận một người, không đánh trả, không thủ, không tính giờ. Nên để đầu và hai vai trong hình. Hông bị khuất được ước lượng theo vai. Thiếu sáng, góc nghiêng và chuyển động nhanh có thể làm lệch mục tiêu. Mô hình cần thời gian khởi động. Chưa đo độ chính xác, nhiệt độ và hiệu năng trên Android hay iPhone thật. Rung tùy thiết bị. Chưa triển khai GitHub Pages.
+Chỉ nhận một người, không đánh trả, không thủ, không tính giờ. Nên để đầu và hai vai trong hình. Hông bị khuất được ước lượng theo vai. Thiếu sáng, góc nghiêng và chuyển động nhanh có thể làm lệch mục tiêu. Mô hình cần thời gian khởi động. Chưa đo độ chính xác, nhiệt độ và hiệu năng trên Android hay iPhone thật. Rung tùy thiết bị. Mỗi lần `main` qua hết kiểm tra, bản mới tự động lên GitHub Pages.
