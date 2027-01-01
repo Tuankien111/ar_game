@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101124;
+  color: white;
+  font: 600 15px/1.4 system-ui;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+video,
+canvas,
+main,
+section {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+main {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px 16px;
+  padding: calc(10px + env(safe-area-inset-top))
+    calc(16px + env(safe-area-inset-right)) 30px
+    calc(16px + env(safe-area-inset-left));
+  background: linear-gradient(#09091be6, transparent);
+  pointer-events: none;
+}
+header div {
+  max-width: 500px;
+}
+label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  background: #23223c;
+  border: none;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  --fill: #ff425e;
+}
+meter::-webkit-meter-bar {
+  background: #23223c;
+  border: 0;
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--fill);
+}
+meter::-moz-meter-bar {
+  background: var(--fill);
+}
+#energy {
+  --fill: #49ebd1;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #ffe556;
+  color: #161426;
+  font: 900 18px system-ui;
+  padding: 14px 20px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#mute {
+  background: #17172ecc;
+  color: white;
+  font-size: 13px;
+  padding: 10px;
+  align-self: center;
+  border: 1px solid #ffffff55;
+}
+aside {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+output,
+code,
+i {
+  background: #101124dc;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+i {
+  color: #ffe556;
+}
+code {
+  font-size: 12px;
+  grid-column: 1/-1;
+  justify-self: start;
+}
+[hidden],
+code:empty,
+i:empty {
+  display: none;
+}
+section {
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background:
+    repeating-linear-gradient(125deg, transparent 0 18px, #ffffff04 18px 20px),
+    radial-gradient(ellipse at top right, #aa2043, transparent 55%), #11122a;
+  padding: calc(20px + env(safe-area-inset-top)) 22px
+    calc(20px + env(safe-area-inset-bottom));
+}
+article {
+  max-width: 350px;
+  text-align: center;
+}
+small {
+  letter-spacing: 3px;
+  color: #ffe556;
+  font-weight: 900;
+}
+h1 {
+  font: italic 1000 clamp(42px, 10vh, 80px)/0.99 system-ui;
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+  text-shadow: 4px 5px #dc244e;
+}
+p {
+  font-weight: 500;
+}
+footer {
+  color: #bdbddb;
+  font-size: 14px;
+}
+#start {
+  width: 100%;
+  margin: 22px 0 6px;
+  box-shadow: 0 5px #db8735;
+}
+strong {
+  position: fixed;
+  text-align: center;
+  pointer-events: none;
+  color: #ffe556;
+  font: italic 1000 25px system-ui;
+  white-space: nowrap;
+  text-shadow:
+    2px 3px #171427,
+    -2px -2px #171427;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  animation: pop 0.55s forwards;
+}
+strong span {
+  display: block;
+  font-size: 18px;
+  color: white;
+}
+.hit:before {
+  content: "";
+  position: absolute;
+  border: 5px solid white;
+  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  animation: ring 0.45s forwards;
+  z-index: -1;
+}
+.miss {
+  color: #9ceeff;
+}
+@keyframes pop {
+  from {
+    scale: 0.7;
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 -42px;
+    opacity: 0;
+  }
+}
+@keyframes ring {
+  from {
+    scale: 0.4;
+  }
+  to {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  strong,
+  .hit:before {
+    animation: none;
+  }
+  .hit:before {
+    display: none;
+  }
+}
+@media (max-height: 450px) {
+  h1 {
+    font-size: 32px;
+    margin: 4px;
+  }
+  h1 br {
+    display: none;
+  }
+  article {
+    max-width: 540px;
+  }
+  p {
+    margin: 5px;
+  }
+  #start {
+    margin-top: 8px;
+  }
+  header {
+    padding-top: env(safe-area-inset-top);
+    gap: 3px 12px;
+  }
+  header div {
+    max-width: 36vw;
+  }
+  aside {
+    font-size: 12px;
+  }
+}
