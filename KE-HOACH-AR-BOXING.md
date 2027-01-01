@@ -1,6 +1,6 @@
 # AR Boxing • Kế hoạch phát triển
 
-Bản 0.1 • 01/01/2027 • Trạng thái: chờ duyệt, chưa có mã nguồn
+Bản 0.2 • 01/01/2027 • Đã chốt mục tiêu là người, điều khiển bằng chạm và vuốt. Phase 1 chỉ có đối thủ thụ động. Chuyển luật che mặt sang Phase 2. Các ô đã đánh dấu dựa trên kiểm thử máy tính, chưa đo trên điện thoại.
 
 ## 1. Ý tưởng
 
@@ -158,7 +158,7 @@ Mỗi phase có một bản chạy được trên điện thoại. Chỉ sang ph
 
 - [ ] Khởi tạo dự án, kiểm tra tự động và triển khai GitHub Pages.
 - [ ] Mở camera sau và xử lý khi người dùng từ chối quyền.
-- [ ] Vẽ khung xương lên người, hiện tốc độ vẽ, tốc độ nhận dạng và độ trễ.
+- [x] Vẽ khung xương lên người, hiện tốc độ vẽ, tốc độ nhận dạng và độ trễ.
 - [ ] So sánh model `lite` và `full`, chạy trên luồng chính và trong Worker.
 - [ ] Thử trong phòng sáng, phòng tối, ngược sáng, ở 1,5 m và 3 m.
 
@@ -175,16 +175,17 @@ Mỗi phase có một bản chạy được trên điện thoại. Chỉ sang ph
 
 ### Phase 1 • Đấm trúng người
 
-- [ ] Nhận chạm và vuốt, phân biệt bốn đòn đấm.
-- [ ] Hai găng 3D bay tới điểm chạm.
-- [ ] Vùng đầu, thân, che mặt và chế độ hiển thị vùng để gỡ lỗi.
+- [x] Nhận chạm và vuốt, phân biệt bốn đòn đấm.
+- [x] Hai găng 3D bay tới điểm chạm.
+- [x] Vùng đầu, thân và chế độ hiển thị vùng để gỡ lỗi.
 - [ ] Hiệu ứng, âm thanh, thanh máu và thể lực.
-- [ ] Kiểm thử đổi tọa độ, vùng trúng đòn và luật sát thương.
+- [x] Kiểm thử đổi tọa độ, vùng trúng đòn và luật sát thương.
 
 **Hoàn thành khi** đối thủ đứng yên, 50 cú chạm vào đầu hoặc thân có ít nhất 45 cú được nhận đúng vùng. Khi đối thủ đi ngang chậm, ít nhất 35 trên 50.
 
 ### Phase 2 • Trận đấu hoàn chỉnh, bản MVP
 
+- [ ] Đối thủ che mặt để giảm sát thương.
 - [ ] Đối thủ đánh trả, người chơi thủ và né.
 - [ ] Vòng trận: khóa mục tiêu, đếm ngược, đấu, kết quả, đấu lại.
 - [ ] Xử lý mất dấu, nhiều người trong hình, cuộc gọi đến và chuyển ứng dụng.
@@ -222,10 +223,10 @@ Tài khoản, bảng xếp hạng trực tuyến, chơi qua mạng, quay và chi
 | Người bị quay không thoải mái | Trò chơi gây khó chịu | Hỏi ý trước, hiệu ứng hoạt hình, không ghi hình |
 | Cầm máy lâu bị mỏi | Bỏ giữa chừng | Trận 60 giây, có nghỉ giữa các trận |
 
-## 10. Cần chốt trước khi bắt đầu
+## 10. Quyết định và việc còn mở
 
-1. **Đối thủ trong MVP là người hay đồ vật?** Kế hoạch này chọn người.
-2. **Điều khiển bằng chạm và vuốt có đúng ý không?** Nếu muốn đấm bằng tay thật, nên đổi sang đặt điện thoại lên giá. Khi đó Phase 1 phải thiết kế lại.
+1. **Đối thủ trong MVP là người hay đồ vật?** Đã chọn người.
+2. **Điều khiển bằng chạm và vuốt có đúng ý không?** Đã chọn chạm và vuốt. Khi đó Phase 1 phải thiết kế lại.
 3. **Dùng máy nào để thử?** Cần ít nhất một Android tầm trung và một iPhone.
 4. **Repo để công khai hay riêng tư?** GitHub Pages với gói miễn phí yêu cầu repo công khai.
 
