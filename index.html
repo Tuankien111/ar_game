@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="vi">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="connect-src 'self' blob:"
+    />
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -36,7 +39,9 @@
         <footer>
           Chạm để đấm thẳng · Vuốt ngang để đấm móc · Vuốt lên để móc lên
         </footer>
-        <button id="start">Bắt đầu</button>
+        <div id="progress"></div>
+        <button hidden id="retry">Thử tải lại</button
+        ><button id="start">Bắt đầu</button>
       </article>
     </section>
     <script type="module" src="./src/main.ts"></script>

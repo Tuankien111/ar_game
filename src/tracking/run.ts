@@ -1,11 +1,49 @@
 import type { Mark } from "./zones";
+import { loader } from "./loader";
+const base = new URL("./", document.baseURI).href;
+const networkError =
+  "Tải dữ liệu bị gián đoạn. Hãy kiểm tra kết nối mạng và thử lại.";
+export let loading = "";
+const assets = loader(base, (bytes) => {
+  const label =
+    "Đang tải nhận dạng · " +
+    (bytes / 1e6).toFixed(1).replace(".", ",") +
+    " MB";
+  if (loading !== networkError && label !== loading) display(label);
+});
+function display(text: string) {
+  document.getElementById("retry")!.hidden = text !== networkError;
+  loading = text;
+  document.getElementById("progress")!.textContent = text;
+}
+function preload() {
+  if (!loading || loading === networkError) display("Đang tải nhận dạng…");
+  return assets.load().then(
+    (files) => {
+      display("");
+      return files;
+    },
+    () => {
+      display(networkError);
+      return null;
+    },
+  );
+}
+document.getElementById("retry")!.onclick = () => {
+  void preload();
+};
+void preload();
 export type Receive = (points: Mark[], latency: number, engine: string) => void;
 export function track(
   video: HTMLVideoElement,
   receive: Receive,
-  fail: () => void,
+  fail: (reason?: string) => void,
 ) {
-  const base = new URL("./", document.baseURI).href;
+  let urls: string[] = [];
+  function release() {
+    for (const url of urls) URL.revokeObjectURL(url);
+    urls = [];
+  }
   let stopped = false,
     attempt = 0,
     last = -1,
@@ -15,8 +53,21 @@ export function track(
     dispose();
     if (stopped) return;
     if (attempt === 4) {
+      release();
       fail();
       return;
+    }
+    // Reuse object URLs across initialization attempts until the first inference succeeds.
+    if (!urls.length) {
+      const files = await preload();
+      if (stopped) return;
+      if (!files) {
+        display("");
+        fail(networkError);
+        return;
+      }
+      urls = files.map((file) => URL.createObjectURL(file));
+      assets.release();
     }
     const id = ++attempt,
       delegate = id % 2 ? "GPU" : "CPU",
@@ -47,6 +98,7 @@ export function track(
       if (!valid()) return;
       clearTimeout(timer);
       busy = false;
+      if (urls.length) release();
       receive(points, performance.now() - origin, engine);
     }
     function next() {
@@ -101,10 +153,10 @@ export function track(
           else if (data.ready) ready();
           else result(data.points);
         };
-        worker.postMessage({ base, delegate });
+        worker.postMessage({ base, delegate, urls });
       } else {
         const { model } = await import("./model");
-        pose = await model(base, delegate);
+        pose = await model(base, delegate, urls);
         if (!valid()) {
           pose.close();
           return;
@@ -118,6 +170,7 @@ export function track(
   void begin();
   return () => {
     stopped = true;
+    release();
     dispose();
   };
 }

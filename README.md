@@ -11,7 +11,7 @@ Dùng Node.js 22.16 trở lên thuộc nhánh 22 hoặc Node 24, npm và trình 
 - Máy tính có webcam chạy `npm run dev` rồi mở địa chỉ localhost Vite in ra.
 - Điện thoại và máy tính nối cùng Wi-Fi riêng. Chạy `npm run dev:phone`, cho phép kết nối qua tường lửa trên mạng riêng và mở địa chỉ **Network** dạng `https://192.168.1.20:5173/` bằng Chrome trên Android hoặc Safari trên iPhone. Dùng đúng IP và cổng Vite hiển thị.
 - Chứng chỉ thử nghiệm tự ký sẽ gây cảnh báo. Chỉ tiếp tục khi chắc chắn đây là máy của bạn. Trên Android chọn **Nâng cao** rồi tiếp tục, trên iPhone chọn **Hiển thị chi tiết** rồi truy cập nếu có tùy chọn. Nếu máy chặn hoặc camera vẫn bị khóa, cần dùng chứng chỉ HTTPS được thiết bị tin cậy cho đúng địa chỉ máy chủ.
-- Bấm **Bắt đầu**, cấp quyền camera và chờ tải mô hình. Tránh trình duyệt trong ứng dụng nhắn tin. Khi chuyển ứng dụng, camera tắt. Bấm **Tiếp tục** khi quay lại.
+- Trang tự tải bộ nhận dạng khi mở. Số MB là dung lượng đã giải nén. Có thể bấm **Bắt đầu** và cấp quyền camera ngay trong lúc tải. Nếu một tệp ngừng nhận dữ liệu trong 20 giây, hãy kiểm tra mạng rồi thử lại. Tránh trình duyệt trong ứng dụng nhắn tin. Khi chuyển ứng dụng, camera tắt. Bấm **Tiếp tục** khi quay lại.
 
 ## Chơi và kiểm tra
 

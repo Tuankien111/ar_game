@@ -245,3 +245,13 @@ strong span {
     font-size: 12px;
   }
 }
+
+#progress {
+  font-size: 14px;
+  color: #ffe556;
+  margin-top: 6px;
+}
+#retry {
+  padding: 6px 12px;
+  font-size: 14px;
+}

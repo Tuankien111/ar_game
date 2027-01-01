@@ -6,7 +6,7 @@ import { gestures } from "./input/gestures";
 import { gloves } from "./render/gloves";
 import { effect, overlay } from "./render/overlay";
 import { Euro } from "./tracking/filter";
-import { track } from "./tracking/run";
+import { track, loading } from "./tracking/run";
 import { cover, Hint, zones, type Mark } from "./tracking/zones";
 import { sound, unlock } from "./ui/audio";
 
@@ -125,7 +125,7 @@ function draw() {
   const label = ok
     ? hint.value || "Đã khóa mục tiêu"
     : !engine
-      ? "Đang tải nhận dạng…"
+      ? loading || "Đang khởi động nhận dạng…"
       : partial && hint.value
         ? "Lùi lại · Hướng camera vào một người"
         : "Hướng camera vào một người";
@@ -217,8 +217,8 @@ start.onclick = async () => {
     hud.hidden = false;
     since = clock();
     frames = results = total = 0;
-    stopTracking = track(video, receive, () =>
-      fail("Không tải được bộ nhận dạng. Hãy kiểm tra kết nối."),
+    stopTracking = track(video, receive, (reason) =>
+      fail(reason || "Không tải được bộ nhận dạng. Hãy kiểm tra kết nối."),
     );
     draw();
   } catch {
